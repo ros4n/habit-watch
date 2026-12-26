@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habit Watch: a webcam demo that notices nail biting and hair pulling</title>
+<meta name="description" content="Try it in your browser with your own camera or a recording. Includes the training datasets, their licences, the test results and the known limits.">
+<meta name="author" content="Roshan Poudel">
+<meta name="theme-color" content="#dce8f0">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <p class="brand"><a class="name" href="#demo">Habit Watch</a> by <a href="https://www.roshanpoudel.info.np">Roshan Poudel</a></p>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#data">Training data</a>
+    <a href="#results">Results</a>
+    <a href="#limits">Limits</a>
+    <a href="https://github.com/ros4n/habit-watch">Code on GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section id="demo" class="demo">
+  <div class="intro">
+    <h1>It notices when you bite your nails or pull your hair</h1>
+    <p>Many people do both without realising. Habit Watch looks at where your hands are and tells you to put your hand down.</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="view" width="960" height="720" role="img" aria-label="Hand and face positions with the zones the app watches"></canvas>
+    <p class="warn" id="warn" hidden></p>
+    <p class="load" id="load" hidden></p>
+  </div>
+
+  <div class="side">
+    <div class="buttons">
+      <button class="main" id="camera" type="button">Use my camera</button>
+      <button id="replay" type="button">Pause recording</button>
+    </div>
+    <p class="note" id="note">Your camera picture stays on this device. The first start downloads about 23 MB.</p>
+    <p class="status" id="status" role="status">Loading the recording</p>
+
+    <ul class="habits" id="habits">
+      <li data-habit="nails"><span class="label">Nail biting</span><span class="say">No hand there</span><span class="bar"><i></i></span></li>
+      <li data-habit="hair"><span class="label">Hair pulling</span><span class="say">No hand there</span><span class="bar"><i></i></span></li>
+      <li data-habit="brows"><span class="label">Brow or lash pulling</span><span class="say">No hand there</span><span class="bar"><i></i></span></li>
+    </ul>
+
+    <dl class="models">
+      <div><dt>Hair model: looks like pulling</dt><dd id="hair-score">0%</dd></div>
+      <div><dt>Nail model: looks like biting</dt><dd id="nail-score">Needs the camera</dd></div>
+    </dl>
+
+    <fieldset class="dwell" id="dwell">
+      <legend>Warn about hair pulling after</legend>
+      <label><input type="radio" name="dwell" value="0.2"><span>0.2 s</span></label>
+      <label><input type="radio" name="dwell" value="0.4" checked><span>0.4 s</span></label>
+      <label><input type="radio" name="dwell" value="0.8"><span>0.8 s</span></label>
+      <label><input type="radio" name="dwell" value="1.5"><span>1.5 s</span></label>
+    </fieldset>
+  </div>
+
+  <div class="track" id="track">
+    <div class="lane"><span class="what">Dataset label</span><div class="plot labels" id="labels"></div></div>
+    <div class="lane"><span class="what">Hair model</span><div class="plot" id="plot">
+      <svg id="curve" viewBox="0 0 420 100" preserveAspectRatio="none" aria-hidden="true"></svg><span class="half">50%</span><div class="tip" id="tip" hidden></div></div></div>
+    <div class="lane"><span class="what">Warnings</span><div class="plot fires" id="fires"></div></div>
+    <div class="lane seek"><label class="what" for="seek">Position</label><input id="seek" type="range" min="0" max="419" value="0"></div>
+    <p class="note">This is a real recording from the training data: hand points only, no pictures. The hair model has learned from it, so it shows how the app works, not how accurate it is. Accuracy on new people is under <a href="#results">Results</a>.</p>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <div class="body">
+    <p>Twelve times a second, the app finds your face and the 21 points of each hand, and checks whether your fingertips are at your mouth, your brows or your hair. The zones follow your face when you move or tilt your head.</p>
+    <table class="plain">
+      <thead><tr><th scope="col">Habit</th><th scope="col">What sets off a warning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><i class="dot hair"></i>Hair pulling</th><td>A trained model reads the last two seconds of hand movement. It must be 50% sure with your hand in the hair zone, or 80% sure anywhere else.</td></tr>
+        <tr><th scope="row"><i class="dot nails"></i>Nail biting</th><td>A fingertip stays at your mouth for 1.5 seconds. A second trained model scores how much your mouth area looks like biting. The demo shows that score, but it doesn't cause or cancel warnings.</td></tr>
+        <tr><th scope="row"><i class="dot brows"></i>Brow or lash pulling</th><td>A fingertip stays at a brow for 1.5 seconds. There is no trained model for this yet.</td></tr>
+      </tbody>
+    </table>
+    <p>It stays quiet when it sees a cup, food or a phone in your hand.</p>
+  </div>
+</section>
+
+<section id="data">
+  <h2>Training data</h2>
+  <div class="body">
+    <p>Both models were trained on public data only. This page contains none of the photos.</p>
+
+    <h3><i class="dot hair"></i>Hair pulling</h3>
+    <p>20,498 clips of two seconds each, from 156 recordings of about 16 people.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Hair pulling datasets"><table>
+      <thead><tr><th scope="col">Dataset</th><th scope="col">What it is</th><th scope="col">Used here</th><th scope="col">Licence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://www.kaggle.com/datasets/victordaniel102/trichotillomania">Trichotillomania</a>, Kaggle</th><td>Webcam photos of about 12 people, acting out pulling and not pulling. Only the hand and face points were kept.</td><td>5,192 clips, 26 recordings</td><td>Apache 2.0</td></tr>
+        <tr><th scope="row">Seven BFRB sets, Kaggle: <a href="https://www.kaggle.com/datasets/novasparkrext/day-1-3-bfrb">day 1–3</a>, <a href="https://www.kaggle.com/datasets/novasparkrext/day-4-5-6-bfrb">day 4–6</a>, <a href="https://www.kaggle.com/datasets/abinayaarasu/bfrb-landmark-a1">a1</a>, <a href="https://www.kaggle.com/datasets/abinayaarasu/bfrb-landmark-g2">g2</a>, <a href="https://www.kaggle.com/datasets/abinayaarasu/bfrb-landmark-h1">h1</a>, <a href="https://www.kaggle.com/datasets/abinayaarasu/bfrb-landmark-k2">k2</a>, <a href="https://www.kaggle.com/datasets/abinayaarasu/bfrb-landmarks-k3">k3</a></th><td>Hand and body points of 4 people, 15 times a second, with the times of hair pulling and grooming marked. No pictures.</td><td>15,306 clips, 130 recordings</td><td>CC0</td></tr>
+      </tbody>
+    </table></div>
+    <table class="plain num">
+      <thead><tr><th scope="col">What the clips show</th><th scope="col">Clips</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pulling hair</th><td>7,485</td></tr>
+        <tr><th scope="row">Hand at the head without pulling, such as scratching or grooming</th><td>6,212</td></tr>
+        <tr><th scope="row">Anything else</th><td>6,801</td></tr>
+      </tbody>
+    </table>
+
+    <h3><i class="dot nails"></i>Nail biting</h3>
+    <p>9,660 photos, each cut down to a small grey picture of the mouth.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Nail biting datasets"><table>
+      <thead><tr><th scope="col">Dataset</th><th scope="col">What it is</th><th scope="col">Used here</th><th scope="col">Licence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://huggingface.co/datasets/alecsharpie/nailbiting_classification">Nailbiting Classification</a>, Hugging Face</th><td>Mouth photos marked as biting or not biting. Many are stock photos.</td><td>7,365 photos: 6,629 to train and tune, 736 to test</td><td>MIT</td></tr>
+        <tr><th scope="row"><a href="http://vision.stanford.edu/Datasets/40actions.html">Stanford 40 Actions</a></th><td>Photos of people doing everyday things. They teach the model that drinking, smoking, phoning and brushing teeth are not biting.</td><td>2,295 photos with a clear enough face: 1,706 to train and tune, 589 to test</td><td>Made for research</td></tr>
+        <tr><th scope="row">ImageNet</th><td>General photos. The nail model started from a network already trained on these.</td><td>Through <a href="https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html">torchvision's ready-made network</a></td><td>Made for research</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>The models</h3>
+    <table class="plain">
+      <thead><tr><th scope="col">Model</th><th scope="col">Details</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hair pulling</th><td>Three small convolutional networks that vote, 89,382 parameters in total. Each was trained for 1,600 steps in PyTorch.</td></tr>
+        <tr><th scope="row">Nail biting</th><td>MobileNetV3-small, about 925,000 parameters, fine-tuned for 20 rounds in Google Colab.</td></tr>
+        <tr><th scope="row">Hands, face and objects</th><td>Google's ready-made <a href="https://ai.google.dev/edge/mediapipe/solutions/guide">MediaPipe</a> models, unchanged.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Results on people and photos it had not seen</h2>
+  <div class="body">
+    <h3><i class="dot hair"></i>Hair pulling</h3>
+    <p>For the test, the model was trained again without the people it was tested on. These are 3.7 hours of recordings from 4 people who touch their hair all the time, so expect fewer false warnings in normal use.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Hair pulling results"><table class="num">
+      <thead><tr><th scope="col">Warn after</th><th scope="col">Pulls of 3+ seconds caught</th><th scope="col">Typical delay</th><th scope="col">False warnings an hour</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0.2 s</th><td>92%</td><td>1.0 s</td><td>59</td></tr>
+        <tr><th scope="row">0.4 s (standard)</th><td>91%</td><td>1.2 s</td><td>48</td></tr>
+        <tr><th scope="row">0.8 s</th><td>90%</td><td>1.5 s</td><td>36</td></tr>
+        <tr><th scope="row">1.5 s</th><td>88%</td><td>2.3 s</td><td>20</td></tr>
+      </tbody>
+    </table></div>
+    <p>In the webcam photos, where about 12 people acted it out, it caught 98% at the standard setting. Checking the hair zone alone caught 86%, with more than twice as many false warnings.</p>
+    <p>The 50% and 80% limits were chosen using these same people, so real results can be a little worse.</p>
+
+    <h3><i class="dot nails"></i>Nail biting photos</h3>
+    <p>This is the photo score on its own, tested on 1,325 photos kept out of training.</p>
+    <table class="plain num">
+      <thead><tr><th scope="col">Photos of</th><th scope="col">Called biting</th><th scope="col">Photos</th></tr></thead>
+      <tbody>
+        <tr class="good"><th scope="row">Nail biting</th><td>98.7%</td><td>314</td></tr>
+        <tr><th scope="row">Mouths without biting</th><td>1.9%</td><td>422</td></tr>
+        <tr><th scope="row">Brushing teeth</th><td>9.5%</td><td>42</td></tr>
+        <tr><th scope="row">Phoning</th><td>3.6%</td><td>28</td></tr>
+        <tr><th scope="row">Drinking</th><td>2.9%</td><td>35</td></tr>
+        <tr><th scope="row">Smoking</th><td>2.6%</td><td>39</td></tr>
+        <tr><th scope="row">Blowing bubbles</th><td>0%</td><td>35</td></tr>
+        <tr><th scope="row">Other everyday actions</th><td>0%</td><td>410</td></tr>
+      </tbody>
+    </table>
+    <p>Only the first row should be high. Many of the biting photos show the same few models, so expect a lower score on a webcam.</p>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>Limits and privacy</h2>
+  <div class="body">
+    <ul class="lines">
+      <li>Scratching or fixing your hair can set it off. So can resting a fist on your mouth.</li>
+      <li>It can't see the back of your head.</li>
+      <li>About 16 people taught it hair pulling. It may work less well for people, hair and hairstyles unlike theirs.</li>
+      <li>The camera picture is processed on your device and never saved or sent. The page is set up so your browser blocks connections to any other site.</li>
+      <li>This is a tool for noticing a habit, not a diagnosis or a treatment. The <a href="https://www.bfrb.org/">TLC Foundation</a> has information and support for hair pulling, nail biting and similar habits.</li>
+    </ul>
+  </div>
+</section>
+</main>
+</body>
+</html>
