@@ -16,6 +16,7 @@
 <header class="top">
   <p class="brand"><a class="name" href="#demo">Habit Watch</a> by <a href="https://www.roshanpoudel.info.np">Roshan Poudel</a></p>
   <nav aria-label="Sections">
+    <a href="#video">Video</a>
     <a href="#how">How it works</a>
     <a href="#data">Training data</a>
     <a href="#results">Results</a>
@@ -72,6 +73,18 @@
     <div class="lane"><span class="what">Warnings</span><div class="plot fires" id="fires"></div></div>
     <div class="lane seek"><label class="what" for="seek">Position</label><input id="seek" type="range" min="0" max="419" value="0"></div>
     <p class="note">This is a real recording from the training data: hand points only, no pictures. The hair model has learned from it, so it shows how the app works, not how accurate it is. Accuracy on new people is under <a href="#results">Results</a>.</p>
+  </div>
+</section>
+
+<section id="video">
+  <h2>Watch how it works</h2>
+  <div class="body">
+    <video class="film" controls preload="none" playsinline width="1920" height="1080" poster="video/cover.jpg" aria-label="Habit Watch, explained in three minutes">
+      <source src="video/habit-watch-explained.mp4" type="video/mp4">
+      <track kind="captions" src="video/captions.en.vtt" srclang="en" label="English">
+      <a href="video/habit-watch-explained.mp4">Download the video</a>
+    </video>
+    <p class="note">Three minutes with narration and captions, 19 MB. It follows one real recording from the hand points to the warning, then shows the training data and the test results. The people in it are drawn, and the voice is computer-generated.</p>
   </div>
 </section>
 

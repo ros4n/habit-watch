@@ -7,6 +7,13 @@ training data, test results and limits.
 
 ![The demo catching hair pulling in a recording of hand points](docs/demo.png)
 
+## Three-minute video
+
+[![Watch the video: Habit Watch, explained](web/video/cover.jpg)](https://habit-watch-demo.vercel.app/#video)
+
+[Watch it on the demo page](https://habit-watch-demo.vercel.app/#video), with narration and captions. It follows one real recording from
+the hand points to the warning, then shows the training data and the test results. The file is `web/video/habit-watch-explained.mp4`.
+
 ## Run the desktop app
 
 You need [uv](https://docs.astral.sh/uv/). Developed and tested on Linux.
@@ -90,3 +97,5 @@ tool, not a medical treatment.
 Made by [Roshan Poudel](https://www.roshanpoudel.info.np). The training data belongs to the authors listed under **Public data**. Hand, face and
 object detection use Google's [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) models (Apache 2.0). The web demo also includes
 [ONNX Runtime](https://onnxruntime.ai/) (MIT) and the fonts Gabarito and Atkinson Hyperlegible Next (OFL); their licences are next to the files.
+The video was made with [HyperFrames](https://github.com/heygen-com/hyperframes) and [Remotion](https://www.remotion.dev/). Its voice is computer-generated
+with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0).

@@ -84,6 +84,7 @@ button:disabled { opacity: .55; cursor: default; }
 main > section:not(.demo) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1rem 2.25rem; padding-block: 3rem; border-top: 1px solid var(--line); }
 .body > :first-child { margin-top: 0; }
 .body > :last-child { margin-bottom: 0; }
+.film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 20px; background: var(--mist); margin-bottom: .75rem; }
 table { border-collapse: collapse; width: 100%; margin: .75rem 0 1.5rem; }
 th, td { text-align: left; vertical-align: top; padding: .65rem 1.25rem .65rem 0; border-bottom: 1px solid var(--line); }
 thead th { font-weight: 400; color: var(--soft); font-size: .95rem; padding-block: .3rem; vertical-align: bottom; }
@@ -106,7 +107,7 @@ tbody th { font-weight: 600; }
   .demo, .intro, main > section:not(.demo) { grid-template-columns: minmax(0, 1fr); }
   .demo { gap: 1.1rem; padding-top: .5rem; }
   .intro { gap: .75rem; }
-  .stage { border-radius: 14px; }
+  .stage, .film { border-radius: 14px; }
   main > section:not(.demo) { padding-block: 2.25rem; }
   .lane { grid-template-columns: 1fr; gap: .1rem; }
   .plain tbody th { width: 9rem; }

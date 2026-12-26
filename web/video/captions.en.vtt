@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:04.593
+Many people bite their nails, or pull their hair, without noticing.
+
+2
+00:00:05.000 --> 00:00:08.578
+Habit Watch notices for them, with an ordinary webcam.
+
+3
+00:00:09.033 --> 00:00:12.057
+Here is how it works, using one real recording.
+
+4
+00:00:12.650 --> 00:00:16.335
+Twelve times a second, it finds twenty one points on each hand,
+
+5
+00:00:16.300 --> 00:00:18.773
+and four hundred and seventy eight on the face.
+
+6
+00:00:19.166 --> 00:00:22.844
+The hair model never sees the picture. It only gets the points.
+
+7
+00:00:23.400 --> 00:00:30.135
+Every point is measured from the face. Zero sits between the eyes, and one unit is the distance across them.
+
+8
+00:00:30.366 --> 00:00:33.873
+So when you lean in, or tilt your head, the numbers stay the same.
+
+9
+00:00:34.316 --> 00:00:38.347
+Around that, it draws three zones: the mouth, the brows, and the hair.
+
+10
+00:00:38.583 --> 00:00:42.145
+One fingertip at the mouth counts. In the hair, it takes two.
+
+11
+00:00:44.200 --> 00:00:48.932
+But a hand in your hair could just be scratching. So a trained model reads the movement.
+
+12
+00:00:49.383 --> 00:00:55.601
+Each moment becomes ninety eight numbers: where the fingers are, and how far each fingertip is from the mouth.
+
+13
+00:00:55.833 --> 00:00:58.799
+Twenty four moments make one clip. Two seconds.
+
+14
+00:00:59.400 --> 00:01:01.342
+Three small networks read that clip.
+
+15
+00:01:01.566 --> 00:01:06.603
+Each has two convolution layers, looking for patterns across five moments at a time.
+
+16
+00:01:06.833 --> 00:01:10.769
+What they find is squeezed into sixty four values, and then they vote.
+
+17
+00:01:11.516 --> 00:01:17.510
+With a hand in the hair zone, fifty percent is enough. Anywhere else, it has to be eighty percent sure.
+
+18
+00:01:17.816 --> 00:01:20.899
+If that holds for point four seconds, it warns you.
+
+19
+00:01:21.750 --> 00:01:25.172
+With a cup, food or a phone in your hand, it stays quiet.
+
+20
+00:01:25.966 --> 00:01:31.716
+The networks learned from public recordings. Every dot here is one clip, placed where the hand was.
+
+21
+00:01:32.266 --> 00:01:36.831
+Twenty thousand, four hundred and ninety eight clips, from about sixteen people.
+
+22
+00:01:37.133 --> 00:01:42.174
+Some show pulling. Some show a hand at the head without pulling. The rest show anything else.
+
+23
+00:01:42.916 --> 00:01:50.296
+In training, each clip is mirrored, nudged, and played faster or slower, so the networks learn the movement, and not the recording.
+
+24
+00:01:51.950 --> 00:01:56.931
+Nail biting has its own model. It looks at one small, grey picture of the mouth.
+
+25
+00:01:57.283 --> 00:02:06.609
+It's a MobileNet with about nine hundred and twenty five thousand parameters, trained on photos of biting, and of drinking, smoking, and brushing teeth.
+
+26
+00:02:07.066 --> 00:02:12.438
+On photos it had never seen, it recognised ninety eight point seven percent of the biting.
+
+27
+00:02:13.083 --> 00:02:19.506
+For now, that score is only shown. The warning comes from a fingertip staying at the mouth for one and a half seconds.
+
+28
+00:02:21.050 --> 00:02:30.823
+The hair model was tested on people it had never seen. At the standard setting, it caught ninety one percent of the longer pulls, usually in just over a second.
+
+29
+00:02:31.216 --> 00:02:36.631
+The cost is false warnings: forty eight an hour, with people who touch their hair all the time.
+
+30
+00:02:36.983 --> 00:02:41.754
+Wait a little longer, and that falls to twenty, while it still catches eighty eight percent.
+
+31
+00:02:43.900 --> 00:02:49.249
+The web version uses the same rules and the same models, and was checked against the original.
+
+32
+00:02:49.650 --> 00:02:53.877
+It all runs on your device. Your camera picture is never sent anywhere.
+
+33
+00:02:54.433 --> 00:02:55.916
+Try it with your own hands.
